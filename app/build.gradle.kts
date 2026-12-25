@@ -67,4 +67,8 @@ dependencies {
     // Debug tooling
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    // Image (coil)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
 }
