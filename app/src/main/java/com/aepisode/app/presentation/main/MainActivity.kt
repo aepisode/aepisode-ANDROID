@@ -1,4 +1,4 @@
-package com.aepisode.app
+package com.aepisode.app.presentation.main
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -11,9 +11,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.aepisode.app.ui.theme.AepisodeANDROIDTheme
+import com.aepisode.app.core.designsystem.theme.AepisodeANDROIDTheme
 
-class AepisodeActivity : ComponentActivity() {
+class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
