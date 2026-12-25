@@ -1,9 +1,24 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.hilt.android)
     alias(libs.plugins.ksp)
     alias(libs.plugins.ktlint)
+}
+
+val properties = Properties().apply{
+    val localProperties = rootProject.file("local.properties")
+
+    if (localProperties.exists()) {
+        load(localProperties.inputStream())
+    }
+}
+
+val baseUrl = properties.getProperty("BASE_URL").orEmpty()
+require(baseUrl.isNotBlank()) {
+    "local.properties에 BASE_URL이 없습니다."
 }
 
 android {
@@ -36,6 +51,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -71,4 +87,7 @@ dependencies {
     // Image (coil)
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
+
+    // Logging (Timber)
+    implementation(libs.timber)
 }
