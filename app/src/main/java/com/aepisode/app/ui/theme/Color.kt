@@ -1,4 +1,4 @@
-package com.aepisode.app.core.designsystem.theme
+package com.aepisode.app.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
