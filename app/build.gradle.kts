@@ -97,4 +97,7 @@ dependencies {
     implementation(libs.okhttp.logging.interceptor)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.retrofit.converter.kotlinx.serialization)
+
+    // Immutable
+    implementation(libs.immutable)
 }
