@@ -14,7 +14,7 @@ import com.aepisode.app.core.navigation.NavigationState
 import com.aepisode.app.core.navigation.Navigator
 import com.aepisode.app.core.navigation.Route
 import com.aepisode.app.presentation.auth.authEntries
-import com.aepisode.app.presentation.home.HomeRoute
+import com.aepisode.app.presentation.home.homeEntries
 import com.aepisode.app.presentation.story.storyEntries
 import com.aepisode.app.presentation.story.storyGuideEntries
 import com.aepisode.app.presentation.user.mypage.MyPageRoute
@@ -83,7 +83,7 @@ private fun rememberStackEntries(
 private fun mainEntryProvider(navigator: Navigator) =
     entryProvider<Route> {
         authEntries(navigator)
-        entry<Route.Home> { HomeRoute() }
+        homeEntries(navigator)
         storyEntries(navigator)
         storyGuideEntries(navigator)
         entry<Route.MyPage> { MyPageRoute() }
