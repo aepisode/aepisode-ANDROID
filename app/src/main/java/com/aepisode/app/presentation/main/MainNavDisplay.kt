@@ -17,7 +17,7 @@ import com.aepisode.app.presentation.auth.authEntries
 import com.aepisode.app.presentation.home.homeEntries
 import com.aepisode.app.presentation.story.storyEntries
 import com.aepisode.app.presentation.story.storyGuideEntries
-import com.aepisode.app.presentation.user.mypage.MyPageRoute
+import com.aepisode.app.presentation.user.userEntries
 
 /**
  * 인증 흐름 또는 현재 선택된 탭의 화면을 표시합니다.
@@ -86,5 +86,5 @@ private fun mainEntryProvider(navigator: Navigator) =
         homeEntries(navigator)
         storyEntries(navigator)
         storyGuideEntries(navigator)
-        entry<Route.MyPage> { MyPageRoute() }
+        userEntries(navigator)
     }
