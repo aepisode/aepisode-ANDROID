@@ -17,6 +17,7 @@ import com.aepisode.app.presentation.auth.authEntries
 import com.aepisode.app.presentation.home.HomeRoute
 import com.aepisode.app.presentation.story.storycollection.StoryCollectionRoute
 import com.aepisode.app.presentation.story.storycreation.StoryCreationRoute
+import com.aepisode.app.presentation.story.storyGuideEntries
 import com.aepisode.app.presentation.user.mypage.MyPageRoute
 
 /**
@@ -86,5 +87,6 @@ private fun mainEntryProvider(navigator: Navigator) =
         entry<Route.Home> { HomeRoute() }
         entry<Route.StoryCollection> { StoryCollectionRoute() }
         entry<Route.StoryCreation> { StoryCreationRoute() }
+        storyGuideEntries(navigator)
         entry<Route.MyPage> { MyPageRoute() }
     }
