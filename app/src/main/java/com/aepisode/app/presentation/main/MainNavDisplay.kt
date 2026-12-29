@@ -1,29 +1,19 @@
 package com.aepisode.app.presentation.main
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Button
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import com.aepisode.app.BuildConfig
 import com.aepisode.app.core.navigation.NavigationState
 import com.aepisode.app.core.navigation.Navigator
 import com.aepisode.app.core.navigation.Route
-import com.aepisode.app.presentation.auth.LoginRoute
-import com.aepisode.app.presentation.auth.SplashRoute
+import com.aepisode.app.presentation.auth.authEntries
 import com.aepisode.app.presentation.home.HomeRoute
 import com.aepisode.app.presentation.story.storycollection.StoryCollectionRoute
 import com.aepisode.app.presentation.story.storycreation.StoryCreationRoute
@@ -92,25 +82,9 @@ private fun rememberStackEntries(
 
 private fun mainEntryProvider(navigator: Navigator) =
     entryProvider<Route> {
-        entry<Route.Splash> {
-            SplashRoute()
-            LaunchedEffect(Unit) { navigator.finishSplash(isSignedIn = false) }
-        }
-        entry<Route.Login> {
-            Box(Modifier.fillMaxSize()) {
-                LoginRoute()
-                if (BuildConfig.DEBUG) {
-                    Button(
-                        onClick = navigator::enterMain,
-                        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 32.dp),
-                    ) {
-                        Text("테스트용 홈 진입")
-                    }
-                }
-            }
-        }
+        authEntries(navigator)
         entry<Route.Home> { HomeRoute() }
         entry<Route.StoryCollection> { StoryCollectionRoute() }
-        entry<Route.MyPage> { MyPageRoute() }
         entry<Route.StoryCreation> { StoryCreationRoute() }
+        entry<Route.MyPage> { MyPageRoute() }
     }
