@@ -67,6 +67,36 @@ class Navigator(
     }
 
     /**
+     * 완료된 상세 화면을 [route]로 교체해 뒤로가기로 완료 단계에 다시 진입하는 것을 막습니다.
+     *
+     * @param expected 요청을 보낸 화면입니다. 이전 화면에서 늦게 도착한 결과는 무시합니다.
+     * @param route 같은 탭에서 이어서 표시할 상세 화면입니다.
+     */
+    fun replaceCurrent(
+        expected: Route.Detail,
+        route: Route.Detail,
+    ) {
+        if (state.currentRoute != expected) return
+        val stack = state.activeStack
+        stack[stack.lastIndex] = route
+    }
+
+    /**
+     * 동화 제작이나 감상을 마치고 동화 모음의 시작 화면을 엽니다.
+     * 원래 탭에 완료 화면을 남기지 않으며, 동화 모음에서 진입한 경우에도 중복으로 쌓지 않습니다.
+     *
+     * @param source 완료 이벤트를 보낸 화면입니다.
+     */
+    fun finishToCollection(source: Route.Detail) {
+        if (state.currentRoute != source) return
+        val stack = state.activeStack
+        stack.removeAt(stack.lastIndex)
+        val collection = state.collection
+        if (collection.size > 1) collection.subList(1, collection.size).clear()
+        selectTab(Route.StoryCollection)
+    }
+
+    /**
      * 현재 흐름에서 한 단계 뒤로 이동합니다.
      *
      * 동화 모음이나 마이페이지의 시작 화면에서는 홈 탭의 마지막 화면으로 돌아갑니다.
