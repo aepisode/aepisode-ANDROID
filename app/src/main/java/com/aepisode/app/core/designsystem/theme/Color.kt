@@ -1,7 +1,21 @@
 package com.aepisode.app.core.designsystem.theme
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 
 // Primitive Color (피그마 변수 > Primitive Color)
 // Semantic에서 쓰는 색만 정의합니다. 필요한 색이 생기면 피그마 값을 보고 추가하는 방향입니다!
@@ -95,3 +109,69 @@ val defaultAepisodeColors = AepisodeColors(
     black = Black,
     white = White,
 )
+
+@Preview(showBackground = true)
+@Composable
+private fun AepisodeColorPreview() {
+    AepisodeANDROIDTheme {
+        val colors = AepisodeTheme.colors
+        val colorGroups = listOf(
+            "Primary" to listOf(
+                "Light" to colors.primaryLight,
+                "Normal" to colors.primaryNormal,
+                "Strong" to colors.primaryStrong,
+                "Heavy" to colors.primaryHeavy,
+            ),
+            "Label" to listOf(
+                "Default" to colors.labelDefault,
+                "Secondary" to colors.labelSecondary,
+                "Disabled" to colors.labelDisabled,
+            ),
+            "Interaction" to listOf(
+                "Inactive" to colors.interactionInactive,
+                "Disabled" to colors.interactionDisabled,
+            ),
+            "Line" to listOf(
+                "Border" to colors.lineBorder,
+                "Divider" to colors.lineDivider,
+                "Felt" to colors.lineFelt,
+            ),
+            "Status" to listOf(
+                "Success" to colors.statusSuccess,
+                "Warning" to colors.statusWarning,
+                "Error" to colors.statusError,
+            ),
+            "Background" to listOf(
+                "White" to colors.backgroundWhite,
+                "Default" to colors.backgroundDefault,
+                "Subtle" to colors.backgroundSubtle,
+            ),
+        )
+
+        Column(
+            modifier = Modifier
+                .background(colors.backgroundWhite)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            colorGroups.forEach { (groupName, items) ->
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(text = groupName, style = AepisodeTheme.typography.body16B)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        items.forEach { (name, color) ->
+                            Column {
+                                Box(
+                                    modifier = Modifier
+                                        .size(64.dp)
+                                        .background(color = color, shape = RoundedCornerShape(8.dp))
+                                        .border(width = 1.dp, color = colors.lineDivider, shape = RoundedCornerShape(8.dp)),
+                                )
+                                Text(text = name, style = AepisodeTheme.typography.caption12R)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

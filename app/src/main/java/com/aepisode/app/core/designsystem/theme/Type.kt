@@ -1,10 +1,15 @@
 package com.aepisode.app.core.designsystem.theme
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.aepisode.app.R
@@ -84,3 +89,43 @@ val defaultAepisodeTypography = AepisodeTypography(
     caption12B = style(FontWeight.Bold, 12, 16, 0.03),
     caption12R = style(FontWeight.Normal, 12, 16, 0.03),
 )
+
+@Preview(showBackground = true)
+@Composable
+private fun AepisodeTypographyPreview() {
+    AepisodeANDROIDTheme {
+        val typography = AepisodeTheme.typography
+        val styles = listOf(
+            "Title 24/Extra Bold" to typography.title24Eb,
+            "Title 24/Bold" to typography.title24B,
+            "Title 24/Regular" to typography.title24R,
+            "Heading 22/Extra Bold" to typography.heading22Eb,
+            "Heading 22/Bold" to typography.heading22B,
+            "Heading 22/Regular" to typography.heading22R,
+            "Headline 20/Extra Bold" to typography.headline20Eb,
+            "Headline 20/Bold" to typography.headline20B,
+            "Headline 20/Regular" to typography.headline20R,
+            "Headline 18/Extra Bold" to typography.headline18Eb,
+            "Headline 18/Bold" to typography.headline18B,
+            "Headline 18/Regular" to typography.headline18R,
+            "Body 16/Extra Bold" to typography.body16Eb,
+            "Body 16/Bold" to typography.body16B,
+            "Body 16/Regular" to typography.body16R,
+            "Body 14/Extra Bold" to typography.body14Eb,
+            "Body 14/Bold" to typography.body14B,
+            "Body 14/Regular" to typography.body14R,
+            "Caption 12/Extra Bold" to typography.caption12Eb,
+            "Caption 12/Bold" to typography.caption12B,
+            "Caption 12/Regular" to typography.caption12R,
+        )
+
+        Column(
+            modifier = Modifier.background(AepisodeTheme.colors.backgroundWhite).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            styles.forEach { (name, style) ->
+                Text(text = "$name 애피소드", style = style)
+            }
+        }
+    }
+}
