@@ -67,7 +67,6 @@ private fun style(
     fontSize = size.sp,
     lineHeight = lineHeight.sp,
     letterSpacing = letterSpacing.em,
-    color = defaultAepisodeColors.labelDefault,
 )
 
 val defaultAepisodeTypography = AepisodeTypography(
