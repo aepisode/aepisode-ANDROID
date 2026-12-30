@@ -1,9 +1,13 @@
 package com.aepisode.app.core.designsystem.theme
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -120,7 +124,9 @@ private fun AepisodeTypographyPreview() {
         )
 
         Column(
-            modifier = Modifier.background(AepisodeTheme.colors.backgroundWhite).padding(16.dp),
+            modifier = Modifier
+                .background(AepisodeTheme.colors.backgroundWhite)
+                .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             styles.forEach { (name, style) ->

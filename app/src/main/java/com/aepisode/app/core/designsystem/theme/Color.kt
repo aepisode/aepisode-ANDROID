@@ -164,7 +164,9 @@ private fun AepisodeColorPreview() {
                                     modifier = Modifier
                                         .size(64.dp)
                                         .background(color = color, shape = RoundedCornerShape(8.dp))
-                                        .border(width = 1.dp, color = colors.lineDivider, shape = RoundedCornerShape(8.dp)),
+                                        .border(
+                                            width = 1.dp, color = colors.lineDivider, shape = RoundedCornerShape(8.dp)
+                                        ),
                                 )
                                 Text(text = name, style = AepisodeTheme.typography.caption12R)
                             }
