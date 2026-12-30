@@ -1,6 +1,8 @@
 package com.aepisode.app.core.designsystem.theme
 
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -14,12 +16,24 @@ fun AepisodeANDROIDTheme(
     typography: AepisodeTypography = defaultAepisodeTypography,
     content: @Composable () -> Unit,
 ) {
-    CompositionLocalProvider(
-        LocalAepisodeColors provides colors,
-        LocalAepisodeTypography provides typography,
-        LocalContentColor provides colors.labelDefault,
+    MaterialTheme(
+        colorScheme = lightColorScheme(
+            primary = colors.primaryNormal,
+            onPrimary = colors.labelDefault,
+            background = colors.backgroundDefault,
+            onBackground = colors.labelDefault,
+            surface = colors.backgroundWhite,
+            onSurface = colors.labelDefault,
+            error = colors.statusError,
+        ),
     ) {
-    content()
+        CompositionLocalProvider(
+            LocalAepisodeColors provides colors,
+            LocalAepisodeTypography provides typography,
+            LocalContentColor provides colors.labelDefault,
+        ) {
+            content()
+        }
     }
 }
 
