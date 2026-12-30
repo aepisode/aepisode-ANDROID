@@ -4,6 +4,7 @@ import androidx.navigation3.runtime.EntryProviderScope
 import com.aepisode.app.core.navigation.Navigator
 import com.aepisode.app.core.navigation.Route
 import com.aepisode.app.presentation.onboarding.OnboardingRoute
+import com.aepisode.app.presentation.splash.SplashRoute
 
 /**
  * 스플래시와 로그인, 신규 회원의 온보딩 경로를 등록합니다.

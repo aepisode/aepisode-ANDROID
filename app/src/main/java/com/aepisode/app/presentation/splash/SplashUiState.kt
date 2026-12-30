@@ -1,4 +1,4 @@
-package com.aepisode.app.presentation.auth
+package com.aepisode.app.presentation.splash
 
 data class SplashUiState(
     val isLoading: Boolean = false,

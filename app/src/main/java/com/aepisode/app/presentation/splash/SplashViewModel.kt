@@ -1,4 +1,4 @@
-package com.aepisode.app.presentation.auth
+package com.aepisode.app.presentation.splash
 
 import androidx.lifecycle.ViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel

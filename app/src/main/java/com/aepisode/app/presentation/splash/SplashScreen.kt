@@ -1,4 +1,4 @@
-package com.aepisode.app.presentation.auth
+package com.aepisode.app.presentation.splash
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
