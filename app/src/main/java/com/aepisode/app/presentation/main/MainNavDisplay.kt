@@ -25,6 +25,8 @@ import com.aepisode.app.presentation.user.userEntries
  * 상세 화면의 뒤로가기는 NavDisplay가 처리합니다. 동화 모음과 마이페이지의 시작 화면에서는
  * 홈 탭으로 돌아가고, 홈과 인증 시작 화면에서는 시스템에 처리를 맡깁니다.
  *
+ * 시스템 뒤로가기에도 화면 구성 시점의 키를 전달해 이전 화면의 중복 요청을 무시합니다.
+ *
  * @param state 탭별 이동 기록을 보관하는 상태입니다.
  * @param navigator [state]에 연결된 화면 이동 처리기입니다.
  * @param modifier 공통 여백을 포함한 화면 영역입니다.
@@ -51,13 +53,14 @@ internal fun MainNavDisplay(
             }
         }
 
-    BackHandler(enabled = state.currentRoute == Route.StoryCollection || state.currentRoute == Route.MyPage) {
-        navigator.goBack()
+    val source = state.currentRoute
+    BackHandler(enabled = source == Route.StoryCollection || source == Route.MyPage) {
+        navigator.goBack(source)
     }
     NavDisplay(
         entries = entries,
         modifier = modifier,
-        onBack = { navigator.goBack() },
+        onBack = { navigator.goBack(source) },
     )
 }
 

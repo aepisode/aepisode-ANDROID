@@ -27,44 +27,44 @@ internal fun EntryProviderScope<Route>.userEntries(navigator: Navigator) {
             onSettingClick = { navigator.navigateTo(Route.Setting) },
         )
     }
-    entry<Route.Account> {
+    entry<Route.Account> { key ->
         AccountRoute(
-            onBackClick = { navigator.goBack() },
+            onBackClick = { navigator.goBack(key) },
         )
     }
-    entry<Route.ChildInfo> {
+    entry<Route.ChildInfo> { key ->
         ChildInfoRoute(
-            onBackClick = { navigator.goBack() },
+            onBackClick = { navigator.goBack(key) },
         )
     }
-    entry<Route.StarHistory> {
+    entry<Route.StarHistory> { key ->
         StarHistoryRoute(
-            onBackClick = { navigator.goBack() },
+            onBackClick = { navigator.goBack(key) },
         )
     }
-    entry<Route.Setting> {
+    entry<Route.Setting> { key ->
         SettingRoute(
             onTermsClick = { navigator.navigateTo(Route.Terms) },
             onLogoutClick = { navigator.navigateTo(Route.Logout) },
             onWithdrawalClick = { navigator.navigateTo(Route.Withdrawal) },
-            onBackClick = { navigator.goBack() },
+            onBackClick = { navigator.goBack(key) },
         )
     }
-    entry<Route.Terms> {
+    entry<Route.Terms> { key ->
         TermsRoute(
-            onBackClick = { navigator.goBack() },
+            onBackClick = { navigator.goBack(key) },
         )
     }
-    entry<Route.Logout> {
+    entry<Route.Logout> { key ->
         LogoutRoute(
             onLogoutComplete = navigator::returnToLogin,
-            onBackClick = { navigator.goBack() },
+            onBackClick = { navigator.goBack(key) },
         )
     }
-    entry<Route.Withdrawal> {
+    entry<Route.Withdrawal> { key ->
         WithdrawalRoute(
             onWithdrawalComplete = navigator::returnToLogin,
-            onBackClick = { navigator.goBack() },
+            onBackClick = { navigator.goBack(key) },
         )
     }
 }

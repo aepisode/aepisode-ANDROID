@@ -97,13 +97,16 @@ class Navigator(
     }
 
     /**
-     * 현재 흐름에서 한 단계 뒤로 이동합니다.
+     * 뒤로가기를 요청한 [source]가 현재 화면일 때만 한 단계 뒤로 이동합니다.
      *
      * 동화 모음이나 마이페이지의 시작 화면에서는 홈 탭의 마지막 화면으로 돌아갑니다.
      *
-     * @return 이동을 처리하면 `true`, 스플래시, 로그인 또는 홈 시작 화면에서 상위 처리가 필요하면 `false`입니다.
+     * @param source 콜백을 등록할 때의 화면 키입니다. 이전 화면에서 늦게 도착한 요청은 무시합니다.
+     * @return 화면을 이동하면 `true`, 키가 다르거나 앱에서 처리할 이동이 없으면 `false`입니다.
      */
-    fun goBack(): Boolean {
+    fun goBack(source: Route): Boolean {
+        if (state.currentRoute != source) return false
+
         val stack = state.activeStack
         when {
             stack.size > 1 -> stack.removeAt(stack.lastIndex)

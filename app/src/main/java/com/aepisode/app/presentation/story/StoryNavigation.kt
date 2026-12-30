@@ -22,7 +22,7 @@ internal fun EntryProviderScope<Route>.storyEntries(navigator: Navigator) {
         StoryCreationRoute(
             onPlayStoryClick = { storyId -> navigator.replaceCurrent(key, Route.StoryPlayer(storyId)) },
             onCollectionClick = { navigator.finishToCollection(key) },
-            onBackClick = { navigator.goBack() },
+            onBackClick = { navigator.goBack(key) },
         )
     }
     entry<Route.StoryPlayer> { key ->
@@ -30,7 +30,7 @@ internal fun EntryProviderScope<Route>.storyEntries(navigator: Navigator) {
             storyId = key.storyId,
             onGuideClick = { guideId -> navigator.replaceCurrent(key, Route.StoryGuideDetail(guideId)) },
             onCollectionClick = { navigator.finishToCollection(key) },
-            onBackClick = { navigator.goBack() },
+            onBackClick = { navigator.goBack(key) },
         )
     }
 }

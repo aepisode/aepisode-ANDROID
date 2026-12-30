@@ -12,16 +12,16 @@ import com.aepisode.app.presentation.story.storyguide.StoryGuideRoute
  * @param navigator 메인 화면의 이동 상태를 공유하는 처리기입니다.
  */
 internal fun EntryProviderScope<Route>.storyGuideEntries(navigator: Navigator) {
-    entry<Route.StoryGuide> {
+    entry<Route.StoryGuide> { key ->
         StoryGuideRoute(
             onGuideClick = { guideId -> navigator.navigateTo(Route.StoryGuideDetail(guideId)) },
-            onBackClick = { navigator.goBack() },
+            onBackClick = { navigator.goBack(key) },
         )
     }
     entry<Route.StoryGuideDetail> { key ->
         StoryGuideDetailRoute(
             guideId = key.guideId,
-            onBackClick = { navigator.goBack() },
+            onBackClick = { navigator.goBack(key) },
         )
     }
 }

@@ -22,10 +22,10 @@ internal fun EntryProviderScope<Route>.authEntries(navigator: Navigator) {
             onSignUpRequired = navigator::openOnboarding,
         )
     }
-    entry<Route.Onboarding> {
+    entry<Route.Onboarding> { key ->
         OnboardingRoute(
             onSignUpComplete = navigator::enterMain,
-            onBackClick = { navigator.goBack() },
+            onBackClick = { navigator.goBack(key) },
         )
     }
 }
