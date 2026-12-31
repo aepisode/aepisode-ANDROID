@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.aepisode.app.core.designsystem.theme.AepisodeANDROIDTheme
+import com.aepisode.app.core.designsystem.theme.AepisodeTheme
 
 /**
  * 앱 시작 시 인증 상태 확인 결과를 한 번 전달합니다.
@@ -56,7 +56,7 @@ fun SplashScreen(
 @Preview
 @Composable
 private fun SplashScreenPreview() {
-    AepisodeANDROIDTheme {
+    AepisodeTheme {
         SplashScreen(
             uiState = SplashUiState(),
         )

@@ -14,7 +14,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aepisode.app.core.designsystem.component.DebugNavigationButton
 import com.aepisode.app.core.designsystem.component.DebugNavigationContent
-import com.aepisode.app.core.designsystem.theme.AepisodeANDROIDTheme
+import com.aepisode.app.core.designsystem.theme.AepisodeTheme
 
 /**
  * 가입 완료 시 인증 기록을 정리하고, 취소하면 로그인 화면으로 돌아갑니다.
@@ -67,7 +67,7 @@ fun OnboardingScreen(
 @Preview
 @Composable
 private fun OnboardingScreenPreview() {
-    AepisodeANDROIDTheme {
+    AepisodeTheme {
         OnboardingScreen(
             uiState = OnboardingUiState(),
             onSignUpComplete = {},

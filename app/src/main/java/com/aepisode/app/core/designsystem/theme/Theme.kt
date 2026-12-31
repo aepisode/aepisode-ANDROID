@@ -11,7 +11,7 @@ val LocalAepisodeColors = staticCompositionLocalOf { defaultAepisodeColors }
 val LocalAepisodeTypography = staticCompositionLocalOf { defaultAepisodeTypography }
 
 @Composable
-fun AepisodeANDROIDTheme(
+fun AepisodeTheme(
     colors: AepisodeColors = defaultAepisodeColors,
     typography: AepisodeTypography = defaultAepisodeTypography,
     content: @Composable () -> Unit,

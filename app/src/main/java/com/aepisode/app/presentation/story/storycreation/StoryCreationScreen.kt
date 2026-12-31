@@ -14,7 +14,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aepisode.app.core.designsystem.component.DebugNavigationButton
 import com.aepisode.app.core.designsystem.component.DebugNavigationContent
-import com.aepisode.app.core.designsystem.theme.AepisodeANDROIDTheme
+import com.aepisode.app.core.designsystem.theme.AepisodeTheme
 
 /**
  * 동화 제작이 완료되면 재생 또는 동화 모음으로 이동합니다.
@@ -72,7 +72,7 @@ fun StoryCreationScreen(
 @Preview
 @Composable
 private fun StoryCreationScreenPreview() {
-    AepisodeANDROIDTheme {
+    AepisodeTheme {
         StoryCreationScreen(
             uiState = StoryCreationUiState(),
             onPlayStoryClick = {},

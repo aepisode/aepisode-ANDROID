@@ -14,7 +14,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aepisode.app.core.designsystem.component.DebugNavigationButton
 import com.aepisode.app.core.designsystem.component.DebugNavigationContent
-import com.aepisode.app.core.designsystem.theme.AepisodeANDROIDTheme
+import com.aepisode.app.core.designsystem.theme.AepisodeTheme
 
 @Composable
 fun TermsRoute(
@@ -57,7 +57,7 @@ fun TermsScreen(
 @Preview
 @Composable
 private fun TermsScreenPreview() {
-    AepisodeANDROIDTheme {
+    AepisodeTheme {
         TermsScreen(
             uiState = TermsUiState(),
             onBackClick = {},

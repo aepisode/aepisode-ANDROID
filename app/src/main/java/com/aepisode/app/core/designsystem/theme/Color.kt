@@ -113,7 +113,7 @@ val defaultAepisodeColors = AepisodeColors(
 @Preview(showBackground = true)
 @Composable
 private fun AepisodeColorPreview() {
-    AepisodeANDROIDTheme {
+    AepisodeTheme {
         val colors = AepisodeTheme.colors
         val colorGroups = listOf(
             "Primary" to listOf(

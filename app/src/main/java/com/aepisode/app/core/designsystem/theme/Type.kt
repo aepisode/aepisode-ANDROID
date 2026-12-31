@@ -96,7 +96,7 @@ val defaultAepisodeTypography = AepisodeTypography(
 @Preview(showBackground = true)
 @Composable
 private fun AepisodeTypographyPreview() {
-    AepisodeANDROIDTheme {
+    AepisodeTheme {
         val typography = AepisodeTheme.typography
         val styles = listOf(
             "Title 24/Extra Bold" to typography.title24Eb,
