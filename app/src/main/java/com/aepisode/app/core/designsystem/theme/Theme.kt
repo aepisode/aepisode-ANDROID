@@ -24,6 +24,11 @@ fun AepisodeTheme(
             onBackground = colors.labelDefault,
             surface = colors.backgroundWhite,
             onSurface = colors.labelDefault,
+            surfaceContainerLowest = colors.backgroundWhite,
+            surfaceContainerLow = colors.backgroundWhite,
+            surfaceContainer = colors.backgroundWhite,
+            surfaceContainerHigh = colors.backgroundWhite,
+            surfaceContainerHighest = colors.backgroundWhite,
             error = colors.statusError,
         ),
     ) {
