@@ -12,5 +12,5 @@ data class SocialLoginResponse(
     @SerialName("isNewUser")
     val isNewUser: Boolean,
     @SerialName("onboardingStep")
-    val onboardingStep: String,
+    val onboardingStep: String? = null,
 )

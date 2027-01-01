@@ -9,4 +9,6 @@ data class SocialLoginRequest(
     val provider: String,
     @SerialName("identityToken")
     val identityToken: String,
+    @SerialName("nonce")
+    val nonce: String,
 )
