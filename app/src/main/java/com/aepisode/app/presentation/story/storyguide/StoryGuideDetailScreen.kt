@@ -14,7 +14,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aepisode.app.core.designsystem.component.DebugNavigationButton
 import com.aepisode.app.core.designsystem.component.DebugNavigationContent
-import com.aepisode.app.core.designsystem.theme.AepisodeANDROIDTheme
+import com.aepisode.app.core.designsystem.theme.AepisodeTheme
 
 /**
  * 가이드 목록과 감상 완료 흐름에서 공통으로 사용하는 상세 화면입니다.
@@ -66,7 +66,7 @@ fun StoryGuideDetailScreen(
 @Preview
 @Composable
 private fun StoryGuideDetailScreenPreview() {
-    AepisodeANDROIDTheme {
+    AepisodeTheme {
         StoryGuideDetailScreen(
             guideId = "preview",
             uiState = StoryGuideDetailUiState(),

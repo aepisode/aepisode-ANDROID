@@ -14,7 +14,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aepisode.app.core.designsystem.component.DebugNavigationButton
 import com.aepisode.app.core.designsystem.component.DebugNavigationContent
-import com.aepisode.app.core.designsystem.theme.AepisodeANDROIDTheme
+import com.aepisode.app.core.designsystem.theme.AepisodeTheme
 
 /**
  * 동화 감상 종료 시 대화 가이드와 동화 모음 중 이동할 화면을 결정합니다.
@@ -76,7 +76,7 @@ fun StoryPlayerScreen(
 @Preview
 @Composable
 private fun StoryPlayerScreenPreview() {
-    AepisodeANDROIDTheme {
+    AepisodeTheme {
         StoryPlayerScreen(
             uiState = StoryPlayerUiState(),
             storyId = "preview",

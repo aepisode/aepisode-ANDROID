@@ -14,7 +14,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aepisode.app.core.designsystem.component.DebugNavigationButton
 import com.aepisode.app.core.designsystem.component.DebugNavigationContent
-import com.aepisode.app.core.designsystem.theme.AepisodeANDROIDTheme
+import com.aepisode.app.core.designsystem.theme.AepisodeTheme
 
 @Composable
 fun StoryGuideRoute(
@@ -61,7 +61,7 @@ fun StoryGuideScreen(
 @Preview
 @Composable
 private fun StoryGuideScreenPreview() {
-    AepisodeANDROIDTheme {
+    AepisodeTheme {
         StoryGuideScreen(
             uiState = StoryGuideUiState(),
             onGuideClick = {},

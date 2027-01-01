@@ -14,7 +14,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aepisode.app.core.designsystem.component.DebugNavigationButton
 import com.aepisode.app.core.designsystem.component.DebugNavigationContent
-import com.aepisode.app.core.designsystem.theme.AepisodeANDROIDTheme
+import com.aepisode.app.core.designsystem.theme.AepisodeTheme
 
 /**
  * 로그아웃 여부를 확인합니다.
@@ -67,7 +67,7 @@ fun LogoutScreen(
 @Preview
 @Composable
 private fun LogoutScreenPreview() {
-    AepisodeANDROIDTheme {
+    AepisodeTheme {
         LogoutScreen(
             uiState = LogoutUiState(),
             onLogoutComplete = {},

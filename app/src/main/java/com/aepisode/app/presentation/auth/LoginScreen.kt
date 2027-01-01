@@ -12,7 +12,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aepisode.app.core.designsystem.component.DebugNavigationButton
 import com.aepisode.app.core.designsystem.component.DebugNavigationContent
-import com.aepisode.app.core.designsystem.theme.AepisodeANDROIDTheme
+import com.aepisode.app.core.designsystem.theme.AepisodeTheme
 
 /**
  * 로그인 결과에 따라 홈 진입과 추가 정보 입력을 구분합니다.
@@ -62,7 +62,7 @@ fun LoginScreen(
 @Preview
 @Composable
 private fun AuthScreenPreview() {
-    AepisodeANDROIDTheme {
+    AepisodeTheme {
         LoginScreen(
             uiState = LoginUiState(),
             onLoginSuccess = {},
