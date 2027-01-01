@@ -104,4 +104,7 @@ dependencies {
 
     // Immutable
     implementation(libs.immutable)
+
+    // DataStore
+    implementation(libs.androidx.datastore.preferences)
 }
