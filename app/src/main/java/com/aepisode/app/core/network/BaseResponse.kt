@@ -7,11 +7,11 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class BaseResponse<T>(
     @SerialName("success")
-    val success: Boolean,
+    val isSuccess: Boolean,
     @SerialName("data")
-    val data: T? = null,
+    val data: T?,
     @SerialName("error")
-    val error: ErrorResponse? = null,
+    val error: ErrorResponse?,
 )
 
 @Serializable
@@ -20,4 +20,6 @@ data class ErrorResponse(
     val code: String,
     @SerialName("message")
     val message: String,
+    @SerialName("errorMessage")
+    val errorMessage: String?,
 )
