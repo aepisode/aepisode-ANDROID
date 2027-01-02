@@ -1,21 +1,9 @@
 package com.aepisode.app.core.designsystem.theme
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 
 // Primitive Color (피그마 변수 > Primitive Color)
 // Semantic에서 쓰는 색만 정의합니다. 필요한 색이 생기면 피그마 값을 보고 추가하는 방향입니다!
@@ -32,6 +20,8 @@ private val Yellow95 = Color(0xFFFFF1D0)
 
 // Red
 private val Red60 = Color(0xFFE74F4B)
+private val Red70 = Color(0xFFFA847A)
+private val Red95 = Color(0xFFFFEFED)
 
 // Orange
 private val Orange70 = Color(0xFFF8860B)
@@ -40,6 +30,8 @@ private val Orange70 = Color(0xFFF8860B)
 private val Green60 = Color(0xFF63A83C)
 
 // Cream
+private val Cream70 = Color(0xFFBFA782)
+private val Cream85 = Color(0xFFEBDABE)
 private val Cream97 = Color(0xFFFFFAF2)
 private val Cream99 = Color(0xFFFFFDF9)
 
@@ -50,7 +42,6 @@ private val WarmGray60 = Color(0xFF978E87)
 private val WarmGray70 = Color(0xFFB5ADA8)
 private val WarmGray80 = Color(0xFFD1CBC8)
 private val WarmGray90 = Color(0xFFEDE8E6)
-private val WarmGray95 = Color(0xFFF6F3F2)
 
 /**
  * 피그마 디자인시스템 > Semantic Color 기준의 용도별 색상입니다.
@@ -63,10 +54,14 @@ data class AepisodeColors(
     val primaryNormal: Color,
     val primaryStrong: Color,
     val primaryHeavy: Color,
-    // Label
-    val labelDefault: Color,
-    val labelSecondary: Color,
-    val labelDisabled: Color,
+    // Text
+    val textDefault: Color,
+    val textSecondary: Color,
+    val textHint: Color,
+    val textDisabled: Color,
+    // Icon
+    val iconDefault: Color,
+    val iconSecondary: Color,
     // Interaction
     val interactionInactive: Color,
     val interactionDisabled: Color,
@@ -74,6 +69,10 @@ data class AepisodeColors(
     val lineBorder: Color,
     val lineDivider: Color,
     val lineFelt: Color,
+    val lineStrong: Color,
+    val lineCream: Color,
+    val lineWarn: Color,
+    val lineActive: Color,
     // Status
     val statusSuccess: Color,
     val statusWarning: Color,
@@ -82,6 +81,7 @@ data class AepisodeColors(
     val backgroundWhite: Color,
     val backgroundDefault: Color,
     val backgroundSubtle: Color,
+    val backgroundWarn: Color,
     // Common
     val black: Color,
     val white: Color,
@@ -92,25 +92,33 @@ val defaultAepisodeColors = AepisodeColors(
     primaryNormal = Yellow85,
     primaryStrong = Yellow80,
     primaryHeavy = Yellow75,
-    labelDefault = WarmGray10,
-    labelSecondary = WarmGray40,
-    labelDisabled = WarmGray70,
-    interactionInactive = WarmGray60,
-    interactionDisabled = WarmGray95,
+    textDefault = WarmGray10,
+    textSecondary = WarmGray40,
+    textHint = WarmGray60,
+    textDisabled = WarmGray70,
+    iconDefault = WarmGray10,
+    iconSecondary = WarmGray40,
+    interactionInactive = White,
+    interactionDisabled = WarmGray90,
     lineBorder = WarmGray80,
     lineDivider = WarmGray90,
     lineFelt = Yellow95,
+    lineStrong = WarmGray70,
+    lineCream = Cream85,
+    lineWarn = Red70,
+    lineActive = Cream70,
     statusSuccess = Green60,
     statusWarning = Orange70,
     statusError = Red60,
     backgroundWhite = White,
     backgroundDefault = Cream99,
     backgroundSubtle = Cream97,
+    backgroundWarn = Red95,
     black = Black,
     white = White,
 )
 
-@Preview(showBackground = true)
+@Preview(showBackground = true, widthDp = 600)
 @Composable
 private fun AepisodeColorPreview() {
     AepisodeTheme {
@@ -122,10 +130,15 @@ private fun AepisodeColorPreview() {
                 "Strong" to colors.primaryStrong,
                 "Heavy" to colors.primaryHeavy,
             ),
-            "Label" to listOf(
-                "Default" to colors.labelDefault,
-                "Secondary" to colors.labelSecondary,
-                "Disabled" to colors.labelDisabled,
+            "Text" to listOf(
+                "Default" to colors.textDefault,
+                "Secondary" to colors.textSecondary,
+                "Hint" to colors.textHint,
+                "Disabled" to colors.textDisabled,
+            ),
+            "Icon" to listOf(
+                "Default" to colors.iconDefault,
+                "Secondary" to colors.iconSecondary,
             ),
             "Interaction" to listOf(
                 "Inactive" to colors.interactionInactive,
@@ -135,6 +148,10 @@ private fun AepisodeColorPreview() {
                 "Border" to colors.lineBorder,
                 "Divider" to colors.lineDivider,
                 "Felt" to colors.lineFelt,
+                "Strong" to colors.lineStrong,
+                "Cream" to colors.lineCream,
+                "Warn" to colors.lineWarn,
+                "Active" to colors.lineActive,
             ),
             "Status" to listOf(
                 "Success" to colors.statusSuccess,
@@ -145,35 +162,9 @@ private fun AepisodeColorPreview() {
                 "White" to colors.backgroundWhite,
                 "Default" to colors.backgroundDefault,
                 "Subtle" to colors.backgroundSubtle,
+                "Warn" to colors.backgroundWarn,
             ),
         )
-
-        Column(
-            modifier = Modifier
-                .background(colors.backgroundWhite)
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            colorGroups.forEach { (groupName, items) ->
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(text = groupName, style = AepisodeTheme.typography.body16B)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items.forEach { (name, color) ->
-                            Column {
-                                Box(
-                                    modifier = Modifier
-                                        .size(64.dp)
-                                        .background(color = color, shape = RoundedCornerShape(8.dp))
-                                        .border(
-                                            width = 1.dp, color = colors.lineDivider, shape = RoundedCornerShape(8.dp)
-                                        ),
-                                )
-                                Text(text = name, style = AepisodeTheme.typography.caption12R)
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        ColorGroupPreview(colorGroups)
     }
 }
