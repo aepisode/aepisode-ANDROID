@@ -18,8 +18,8 @@ val properties = Properties().apply{
 }
 
 val baseUrl = properties.getProperty("BASE_URL").orEmpty()
-require(baseUrl.isNotBlank()) {
-    "local.properties에 BASE_URL이 없습니다."
+require(baseUrl.isNotBlank() && baseUrl.endsWith("/")) {
+    "local.properties에 BASE_URL이 없거나 /로 끝나지 않습니다."
 }
 
 android {
@@ -36,6 +36,7 @@ android {
         versionName = "0.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "BASE_URL", "\"$baseUrl\"")
     }
 
     buildTypes {
