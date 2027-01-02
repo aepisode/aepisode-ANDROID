@@ -1,0 +1,6 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="stroke0_1034_528" fill="white">
+<path d="M10 14C10 11.7909 11.7909 10 14 10H26C28.2091 10 30 11.7909 30 14V26C30 28.2091 28.2091 30 26 30H14C11.7909 30 10 28.2091 10 26V14Z"/>
+</mask>
+<path d="M14 30H26C28.2091 30 30 28.2091 30 26V14C30 11.7909 28.2091 10 26 10H14C11.7909 10 10 11.7909 10 14V26C10 28.2091 11.7909 30 14 30Z" stroke-width="3" stroke="#D1CBC8" style="stroke:#D1CBC8;stroke:color(display-p3 0.8196 0.7961 0.7843);stroke-opacity:1;" mask="url(#stroke0_1034_528)"/>
+</svg>
