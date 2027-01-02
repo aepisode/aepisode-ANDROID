@@ -1,3 +1,11 @@
+---
+name: Aepisode Issue
+about: 에피소드 이슈 템플릿
+title: ''
+labels: ''
+assignees: ''
+---
+
 <!-- 제목: [유형] 기능 -->
 <!-- ex) [Feat] AepisodeTextField 구현 -->
 
