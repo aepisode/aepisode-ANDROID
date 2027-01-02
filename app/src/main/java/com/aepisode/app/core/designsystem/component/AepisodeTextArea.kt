@@ -207,6 +207,7 @@ private fun Modifier.textAreaSurface(
 ): Modifier {
     val shape = RoundedCornerShape(4.dp)
     return this
+        // TODO: 용도별 Effect Style이 확정되면 아래 그림자 효과를 디자인 시스템 공통 Modifier로 교체합니다.
         .dropShadow(shape, Shadow(1.5.dp, TopShadowColor, offset = DpOffset(0.dp, (-1).dp)))
         .dropShadow(shape, Shadow(1.dp, BottomShadowColor, offset = DpOffset(0.dp, 2.dp)))
         .background(background, shape)
